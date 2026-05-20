@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Task {
+  - id: Long
+  - title: String
+  - description: String
+  - status: TaskStatus
+  - priority: TaskPriority
+  - dueDate: LocalDate
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+class Category {
+  - id: Long
+  - name: String
+  - code: String
+  - description: String
+}
+
+Task "1" *-- "1" TaskStatus
+Task "1" *-- "1" TaskPriority
+Category "1" --> "*" Task : has
+Task "*" --> "0..1" Category : belongs to
+
+note top of Task
+  @Entity
+  @Table(name = "tasks")
+  JPA entity mapped to tasks table
+end note
+
+note top of Category
+  @Entity
+  @Table(name = "categories")
+  JPA entity mapped to categories table
+end note
+
+@enduml
